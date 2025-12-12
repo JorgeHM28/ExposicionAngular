@@ -1,0 +1,46 @@
+<div class="container">
+  <div class="header">
+    <h1>Lista de Cursos</h1>
+    <p>Explora todos nuestros cursos disponibles</p>
+    <a routerLink="/cursos/nuevo" class="btn-new">Crear Nuevo Curso</a>
+  </div>
+
+  <div class="no-courses" *ngIf="cursos.length === 0">
+    <p>No hay cursos disponibles todavía.</p>
+  </div>
+
+  <div class="courses-grid" *ngIf="cursos.length > 0">
+    <div class="course-card" *ngFor="let curso of cursos">
+      <div class="course-header">
+        <h3>{{ curso.nombre }}</h3>
+        <span class="badge">{{ curso.categoria }}</span>
+      </div>
+      
+      <p class="course-description">{{ curso.descripcion }}</p>
+      
+      <div class="course-info">
+        <div class="info-item">
+          <i class="bi bi-person"></i>
+          <span>{{ curso.instructor }}</span>
+        </div>
+        <div class="info-item">
+          <i class="bi bi-clock"></i>
+          <span>{{ curso.duracion }} horas</span>
+        </div>
+        <div class="info-item">
+          <i class="bi bi-people"></i>
+          <span>{{ curso.estudiantes }} estudiantes</span>
+        </div>
+        <div class="info-item">
+          <i class="bi bi-star-fill"></i>
+          <span>{{ curso.calificacion }}</span>
+        </div>
+      </div>
+      
+      <div class="course-footer">
+        <span class="price">${{ curso.precio }}</span>
+        <a [routerLink]="['/cursos/detalle', curso.id]" class="btn-detail">Ver Detalles</a>
+      </div>
+    </div>
+  </div>
+</div>

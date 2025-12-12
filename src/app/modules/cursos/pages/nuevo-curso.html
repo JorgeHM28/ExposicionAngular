@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="form-card">
+    <div class="form-header">
+      <h2>Crear Nuevo Curso</h2>
+    </div>
+
+    <form (ngSubmit)="guardar()" #cursoForm="ngForm">
+      <div class="form-group">
+        <label for="nombre">Nombre del Curso <span class="required">*</span></label>
+        <input 
+          type="text" 
+          id="nombre"
+          [(ngModel)]="nombre" 
+          name="nombre"
+          placeholder="Ej: Introducción a Angular"
+          required
+          class="form-control"
+          [class.invalid]="cursoForm.submitted && !nombre.trim()"
+        />
+        <small class="help-text">Ingresa un nombre descriptivo para el curso</small>
+      </div>
+
+      <div class="alert-info" *ngIf="nombre.trim().length > 0 && !guardado">
+        <i class="bi bi-info-circle"></i>
+        Tienes cambios sin guardar
+      </div>
+
+      <div class="alert-success" *ngIf="guardado">
+        <i class="bi bi-check-circle"></i>
+        ¡Curso guardado exitosamente!
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/cursos/lista" class="btn-cancel">Cancelar</a>
+        <button type="submit" class="btn-save" [disabled]="!nombre.trim() || guardado">
+          {{ guardado ? 'Guardado' : 'Guardar Curso' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

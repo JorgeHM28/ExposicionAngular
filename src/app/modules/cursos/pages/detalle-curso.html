@@ -1,0 +1,72 @@
+<div class="container">
+  <div class="course-detail" *ngIf="curso">
+    <div class="course-header">
+      <h1>{{ curso.nombre }}</h1>
+      <div class="badges">
+        <span class="badge">{{ curso.categoria }}</span>
+        <span class="badge-level" [ngClass]="getNivelClass(curso.nivel)">{{ curso.nivel }}</span>
+      </div>
+    </div>
+
+    <div class="course-content">
+      <div class="course-main">
+        <div class="description-section">
+          <h3>Descripción</h3>
+          <p>{{ curso.descripcion }}</p>
+        </div>
+
+        <div class="course-details">
+          <div class="detail-item">
+            <i class="bi bi-person"></i>
+            <div>
+              <strong>Instructor</strong>
+              <p>{{ curso.instructor }}</p>
+            </div>
+          </div>
+          
+          <div class="detail-item">
+            <i class="bi bi-clock"></i>
+            <div>
+              <strong>Duración</strong>
+              <p>{{ curso.duracion }} horas</p>
+            </div>
+          </div>
+          
+          <div class="detail-item">
+            <i class="bi bi-people"></i>
+            <div>
+              <strong>Estudiantes</strong>
+              <p>{{ curso.estudiantes }} inscritos</p>
+            </div>
+          </div>
+          
+          <div class="detail-item">
+            <i class="bi bi-star-fill"></i>
+            <div>
+              <strong>Calificación</strong>
+              <p>{{ curso.calificacion }} / 5.0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-sidebar">
+        <div class="price-card">
+          <div class="price">${{ curso.precio }}</div>
+          <button class="btn-enroll">Inscribirse</button>
+          <button class="btn-favorite">Agregar a favoritos</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-actions">
+      <a routerLink="/cursos/lista" class="btn-back">Volver a la lista</a>
+      <a routerLink="/home" class="btn-home">Ir al inicio</a>
+    </div>
+  </div>
+
+  <div class="not-found" *ngIf="!curso">
+    <p>Curso no encontrado</p>
+    <a routerLink="/cursos/lista" class="btn-back">Volver a la lista</a>
+  </div>
+</div>
